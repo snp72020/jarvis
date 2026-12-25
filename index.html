@@ -1725,6 +1725,267 @@
     }
   }
 
+
+  /* World Clock Strip */
+  .world-clocks-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: rgba(7, 12, 23, 0.78);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .wc-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .wc-zone {
+    color: var(--accent-sky);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .wc-time {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .wc-sep {
+    color: rgba(148, 163, 184, 0.28);
+  }
+  @media (max-width: 1220px) {
+    .world-clocks-strip { display: none; }
+  }
+
+  /* Home / Travel Mode Pill Switcher */
+  .mode-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 99px;
+    background: rgba(7, 12, 23, 0.85);
+    border: 1px solid var(--border-subtle);
+    gap: 2px;
+  }
+  .mode-pill {
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.16s var(--ease);
+    white-space: nowrap;
+  }
+  .mode-pill:hover { color: var(--text-primary); }
+  .mode-pill.active {
+    color: #04070d;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
+  }
+
+  /* Quick-Launch Command Dock */
+  .quick-dock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    border-radius: var(--radius-md);
+    background: rgba(11, 20, 38, 0.72);
+    border: 1px solid var(--border-subtle);
+  }
+  .dock-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .dock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: rgba(4, 7, 13, 0.68);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.16s var(--ease);
+    white-space: nowrap;
+  }
+  .dock-pill:hover {
+    color: var(--accent-cyan);
+    border-color: var(--border-strong);
+    background: rgba(0, 212, 255, 0.08);
+    transform: translateY(-1px);
+  }
+
+  /* Weather Widget */
+  .weather-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .weather-temp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+  .weather-cond {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-sky);
+    margin-top: 4px;
+  }
+  .weather-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* Currency Converter */
+  .fx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .fx-box {
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(4, 7, 13, 0.68);
+    border: 1px solid var(--border-subtle);
+  }
+  .fx-code {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-sky);
+    letter-spacing: 0.06em;
+  }
+  .fx-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 3px;
+  }
+  @media (max-width: 560px) {
+    .fx-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Travel Mode Hub */
+  .trip-leg {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(7, 12, 23, 0.72);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .trip-leg.current {
+    border-color: var(--accent-cyan);
+    background: linear-gradient(150deg, rgba(0, 212, 255, 0.12), rgba(7, 12, 23, 0.85));
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.12);
+  }
+  .ride-card {
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    background: rgba(4, 7, 13, 0.62);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+  }
+  .ride-card.selected {
+    border-color: var(--accent-cyan);
+    background: linear-gradient(150deg, rgba(0, 212, 255, 0.12), rgba(11, 20, 38, 0.85));
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.14);
+  }
+
+  /* Recruiting Tracker */
+  .rec-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(7, 12, 23, 0.68);
+    border: 1px solid var(--border-subtle);
+  }
+  .rec-status-select {
+    padding: 4px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(15, 28, 51, 0.9);
+    border: 1px solid var(--border-strong);
+    color: var(--accent-cyan);
+    outline: none;
+    cursor: pointer;
+  }
+  .rec-status-select option {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+  }
+
+
+  .world-clocks-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 28px;
+    background: rgba(7, 12, 23, 0.72);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .wc-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  @media (max-width: 720px) {
+    .world-clocks-bar { padding: 6px 16px; gap: 10px; }
+    .wc-label { display: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1819,6 +2080,10 @@
       </div>
 
       <div class="topbar-right">
+        <div class="mode-switch" role="group" aria-label="Command Center mode">
+          <button type="button" class="mode-pill active" id="modeHomeBtn" data-app-mode="home">Home</button>
+          <button type="button" class="mode-pill" id="modeTravelBtn" data-app-mode="travel">Travel</button>
+        </div>
         <button id="editLayoutTopBtn" class="edit-layout-btn" type="button" title="Customize Command Center widget layout">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           <span id="editLayoutBtnLabel">Edit Layout</span>
@@ -1833,6 +2098,17 @@
         </div>
       </div>
     </header>
+
+    <div class="world-clocks-bar" id="worldClocksStrip" aria-label="World Clocks">
+      <span class="wc-label">WORLD CLOCKS</span>
+      <span class="wc-item"><span class="wc-zone">EST</span><span class="wc-time" id="wcEST">--:--</span></span>
+      <span class="wc-sep">·</span>
+      <span class="wc-item"><span class="wc-zone">IST</span><span class="wc-time" id="wcIST">--:--</span></span>
+      <span class="wc-sep">·</span>
+      <span class="wc-item"><span class="wc-zone">GST</span><span class="wc-time" id="wcGST">--:--</span></span>
+      <span class="wc-sep">·</span>
+      <span class="wc-item"><span class="wc-zone">PST</span><span class="wc-time" id="wcPST">--:--</span></span>
+    </div>
 
     <main class="content">
       <!-- ==================== VIEW 1: COMMAND CENTER ==================== -->
@@ -1858,8 +2134,23 @@
           </div>
         </div>
 
-        <!-- Modular Widget Grid -->
+        <!-- Quick-Launch Command Dock -->
+        <div class="quick-dock" id="quickLaunchDock" aria-label="Quick-Launch Command Dock">
+          <span class="dock-label">Quick Launch</span>
+          <a class="dock-pill" href="https://docs.google.com/spreadsheets/d/1v7ubpmo4caDm73_9UP0PuEJKHhR-S0Z9vs_M4YdYxmQ/edit" target="_blank" rel="noopener">Trip Planner Sheet</a>
+          <a class="dock-pill" href="https://mail.google.com" target="_blank" rel="noopener">Gmail</a>
+          <a class="dock-pill" href="https://calendar.google.com" target="_blank" rel="noopener">Calendar</a>
+          <a class="dock-pill" href="https://tasks.google.com/tasks/" target="_blank" rel="noopener">Tasks</a>
+          <a class="dock-pill" href="https://www.reddunesdubai.com/quad-bike-atv-bike-safari-in-dubai/" target="_blank" rel="noopener">Red Dunes Dubai</a>
+          <a class="dock-pill" href="https://offroadadventurefun.com/" target="_blank" rel="noopener">Offroad Adventure Fun</a>
+          <a class="dock-pill" href="https://indianvisaonline.gov.in/evisa/tvoa.html" target="_blank" rel="noopener">India e-Visa Portal</a>
+        </div>
+
+        <!-- Home Mode: Modular Widget Grid -->
         <div id="homeWidgetsGrid" class="home-widgets-grid"></div>
+
+        <!-- Travel Mode: India & Dubai Trip Hub -->
+        <div id="travelModeHub" class="hidden"></div>
       </section>
 
       <!-- ==================== VIEW 2: BRIEFING ==================== -->
@@ -2420,7 +2711,7 @@
     { id: 't4', title: 'APPLY TO Internships', due: 'Daily', category: 'Career', priority: 'Medium', today: true, completed: false, archived: false },
     { id: 't5', title: 'Update Weekly Report and Submit', due: 'Friday', category: 'Admin', priority: 'Medium', today: true, completed: false, archived: false },
     { id: 't6', title: 'Submit Workday Hours', due: 'Weekly', category: 'Admin', priority: 'Medium', today: true, completed: false, archived: false },
-    { id: 't7', title: 'Double-check DEL arrival time on ticket #7242352155847 (1:15 AM vs 3:50 AM note)', due: 'Pre-flight', category: 'Travel', priority: 'High', today: true, completed: false, archived: false },
+    { id: 't7', title: 'Double-check DEL arrival time on airline itinerary (1:15 AM vs 3:50 AM note)', due: 'Pre-flight', category: 'Travel', priority: 'High', today: true, completed: false, archived: false },
     { id: 't8', title: 'Pack original passport + printed India e-Visa ETA + e-Arrival QR', due: 'Dec 28', category: 'Travel', priority: 'High', today: true, completed: false, archived: false },
     // Archived / Academic Backlog (tucked cleanly into collapsible drawer)
     { id: 'a1', title: 'Fall 2026 Class HW & Exam Prep Archive (MAE 3310 / 3420 / 3210)', due: 'Fall 2026', category: 'Admin', priority: 'Low', today: false, completed: true, archived: true },
@@ -2549,11 +2840,72 @@
   ];
 
   // ---- STATE & PERSISTENCE ----
+  const WEATHER_CITIES = [
+    { id: 'burlington', label: 'Burlington, CT', lat: 41.7684, lon: -72.9645 },
+    { id: 'delhi', label: 'New Delhi', lat: 28.6139, lon: 77.2090 },
+    { id: 'jaipur', label: 'Jaipur', lat: 26.9124, lon: 75.7873 },
+    { id: 'chittorgarh', label: 'Chittorgarh', lat: 24.8887, lon: 74.6269 },
+    { id: 'udaipur', label: 'Udaipur', lat: 24.5854, lon: 73.7125 },
+    { id: 'vadodara', label: 'Vadodara', lat: 22.3072, lon: 73.1812 },
+    { id: 'bilimora', label: 'Bilimora', lat: 20.7687, lon: 72.9646 },
+    { id: 'dubai', label: 'Dubai', lat: 25.2048, lon: 55.2708 },
+    { id: 'hawthorne', label: 'Hawthorne, CA', lat: 33.9164, lon: -118.3526 }
+  ];
+
+  function getAutoCityIdForDate() {
+    const iso = getLocalDateISO();
+    if (iso < '2026-12-28') return 'burlington';
+    if (iso <= '2026-12-30') return iso === '2026-12-30' ? 'jaipur' : 'delhi';
+    if (iso <= '2027-01-02') return 'chittorgarh';
+    if (iso === '2027-01-03') return 'udaipur';
+    if (iso === '2027-01-04') return 'vadodara';
+    if (iso <= '2027-01-07') return 'bilimora';
+    if (iso <= '2027-01-13') return 'dubai';
+    if (iso >= '2027-01-25') return 'hawthorne';
+    return 'burlington';
+  }
+
+  const TRAVEL_LEGS = [
+    { dates: 'Dec 28–29', title: 'Outbound Flight', route: 'BOS → ZRH → DEL', note: 'LX 53 connecting LX 2646' },
+    { dates: 'Dec 29–30', title: 'Agra & Jaipur', route: 'Taj Mahal · Pink City', note: 'Golden Triangle leg' },
+    { dates: 'Dec 31–Jan 2', title: 'Chittorgarh Wedding', route: 'Chittorgarh, RJ', note: 'Celebration & family events' },
+    { dates: 'Jan 3–8', title: 'Udaipur · Vadodara · Bilimora', route: 'RJ → GJ', note: 'Lakes, family, coast' },
+    { dates: 'Jan 8', title: 'Flight to Dubai', route: 'BOM → DXB', note: 'IndiGo · 3:25 PM IST → 5:20 PM GST' },
+    { dates: 'Jan 8–13', title: 'Dubai', route: 'Airport + Business Bay', note: 'Desert riding & city sights' },
+    { dates: 'Jan 13–14', title: 'Return Flight', route: 'DXB → IST → JFK', note: 'TK 761 connecting TK 3' }
+  ];
+
+  const DEFAULT_RECRUITING = [
+    {
+      id: 'rec1',
+      company: 'SpaceX',
+      role: 'Spring 2027 Materials Eng',
+      status: 'Onboarding',
+      notes: 'Orientation Jan 25, Hawthorne; checklist: InsideX onboarding, ITAR/I-9 originals, housing'
+    },
+    {
+      id: 'rec2',
+      company: 'Rolls-Royce',
+      role: 'Defence Mfg / Design Eng',
+      status: 'Watch',
+      notes: 'Check status after Dec 25–Jan 4 shutdown'
+    }
+  ];
+
+  const DEFAULT_TRAVEL_CHECKS = [
+    { id: 'tc1', label: 'India e-Visa ETA printout', done: false },
+    { id: 'tc2', label: 'India e-Arrival Card QR code', done: false },
+    { id: 'tc3', label: 'Original passport', done: false },
+    { id: 'tc4', label: 'Return flight copy', done: false }
+  ];
+
   const DEFAULT_HOME_LAYOUT = [
     { id: 'countdowns', name: 'Trip & Event Countdowns', size: 'wide', visible: true },
+    { id: 'weather_fx', name: 'Live Weather & FX', size: 'wide', visible: true },
     { id: 'markets', name: 'Market Briefing', size: 'wide', visible: true },
     { id: 'checklist', name: 'Daily Checklist', size: 'compact', visible: true },
     { id: 'schedule', name: "Today's Schedule", size: 'compact', visible: true },
+    { id: 'recruiting', name: 'Recruiting & Onboarding', size: 'wide', visible: true },
     { id: 'workout', name: "Today's Workout", size: 'compact', visible: true },
     { id: 'quote', name: 'Daily Quote', size: 'compact', visible: true }
   ];
@@ -2561,8 +2913,24 @@
   function defaultState() {
     return {
       activeView: 'home',
+      mode: 'home',
       sidebarCollapsed: false,
+      selectedRideOption: 'A',
       homeLayout: structuredClone(DEFAULT_HOME_LAYOUT),
+      recruiting: structuredClone(DEFAULT_RECRUITING),
+      travelChecks: structuredClone(DEFAULT_TRAVEL_CHECKS),
+      weather: {
+        cityId: getAutoCityIdForDate(),
+        unit: 'F',
+        cache: {}
+      },
+      currency: {
+        rates: { USD: 1, AED: 3.6725, INR: 85.0 },
+        source: 'Offline fallback',
+        updatedAt: null,
+        baseAmount: 100,
+        baseCode: 'USD'
+      },
       tasks: structuredClone(DEFAULT_TASKS),
       events: structuredClone(DEFAULT_EVENTS),
       watchlist: structuredClone(DEFAULT_WATCHLIST),
@@ -2632,6 +3000,21 @@
         ...base,
         ...parsed,
         homeLayout: mergedLayout,
+        recruiting: Array.isArray(parsed.recruiting) ? parsed.recruiting : base.recruiting,
+        travelChecks: Array.isArray(parsed.travelChecks) ? parsed.travelChecks : base.travelChecks,
+        weather: {
+          ...base.weather,
+          ...(parsed.weather && typeof parsed.weather === 'object' ? parsed.weather : {}),
+          cache: (parsed.weather && parsed.weather.cache && typeof parsed.weather.cache === 'object') ? parsed.weather.cache : {}
+        },
+        currency: {
+          ...base.currency,
+          ...(parsed.currency && typeof parsed.currency === 'object' ? parsed.currency : {}),
+          rates: {
+            ...base.currency.rates,
+            ...(parsed.currency && parsed.currency.rates && typeof parsed.currency.rates === 'object' ? parsed.currency.rates : {})
+          }
+        },
         fitness: {
           ...base.fitness,
           ...(parsed.fitness || {}),
@@ -2816,6 +3199,28 @@
       year: 'numeric'
     });
     document.getElementById('liveDate').textContent = dateFmt;
+
+    // Live World Clock Strip (EST / IST / GST / PST)
+    const fmtZone = tz => {
+      try {
+        return new Intl.DateTimeFormat('en-US', {
+          timeZone: tz,
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(now);
+      } catch (e) {
+        return '--:--';
+      }
+    };
+    const estEl = document.getElementById('wcEST');
+    const istEl = document.getElementById('wcIST');
+    const gstEl = document.getElementById('wcGST');
+    const pstEl = document.getElementById('wcPST');
+    if (estEl) estEl.textContent = fmtZone('America/New_York');
+    if (istEl) istEl.textContent = fmtZone('Asia/Kolkata');
+    if (gstEl) gstEl.textContent = fmtZone('Asia/Dubai');
+    if (pstEl) pstEl.textContent = fmtZone('America/Los_Angeles');
   }
 
   // ---- NAVIGATION ----
@@ -2850,6 +3255,332 @@
 
   function calcWorkoutStreak() {
     return state.fitness.workoutHistory.length;
+  }
+
+  // ---- LIVE WEATHER (Open-Meteo, zero API key) & FX (open.er-api.com, zero API key) ----
+  function weatherCodeInfo(code) {
+    if (code === 0) return { icon: '☀️', label: 'Clear sky' };
+    if (code <= 3) return { icon: '⛅', label: 'Partly cloudy' };
+    if (code === 45 || code === 48) return { icon: '🌫️', label: 'Foggy' };
+    if (code >= 51 && code <= 57) return { icon: '🌦️', label: 'Drizzle' };
+    if (code >= 61 && code <= 67) return { icon: '🌧️', label: 'Rain' };
+    if (code >= 71 && code <= 77) return { icon: '❄️', label: 'Snow' };
+    if (code >= 80 && code <= 82) return { icon: '🌧️', label: 'Showers' };
+    if (code >= 95) return { icon: '⛈️', label: 'Thunderstorm' };
+    return { icon: '🌤️', label: 'Fair' };
+  }
+
+  function cToF(c) { return (c * 9) / 5 + 32; }
+
+  function formatTemp(tempC, unit) {
+    if (!Number.isFinite(tempC)) return '--';
+    return unit === 'F' ? `${Math.round(cToF(tempC))}°F` : `${Math.round(tempC)}°C`;
+  }
+
+  let weatherFetching = false;
+  async function fetchLiveWeather(cityId = state.weather.cityId) {
+    const city = WEATHER_CITIES.find(c => c.id === cityId) || WEATHER_CITIES[0];
+    if (weatherFetching) return;
+    weatherFetching = true;
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7000);
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`;
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      const cur = json.current || {};
+      const daily = json.daily || {};
+      state.weather.cache[city.id] = {
+        tempC: cur.temperature_2m,
+        feelsC: cur.apparent_temperature,
+        windKmh: cur.wind_speed_10m,
+        code: cur.weather_code ?? 0,
+        highC: Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max[0] : null,
+        lowC: Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min[0] : null,
+        fetchedAt: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+        live: true
+      };
+      saveState();
+      if (state.activeView === 'home') renderHome();
+    } catch (e) {
+      // Graceful offline fallback — keep existing cache if present
+    } finally {
+      weatherFetching = false;
+    }
+  }
+
+  async function fetchLiveFX() {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7000);
+      const res = await fetch('https://open.er-api.com/v6/latest/USD', { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      if (json && json.rates && Number.isFinite(json.rates.INR) && Number.isFinite(json.rates.AED)) {
+        state.currency.rates = {
+          USD: 1,
+          INR: Number(json.rates.INR),
+          AED: Number(json.rates.AED)
+        };
+        state.currency.source = 'Live';
+        state.currency.updatedAt = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        saveState();
+        if (state.activeView === 'home') renderHome();
+      }
+    } catch (e) {
+      // Offline fallback remains active (USD=1, AED=3.6725, INR=85.0)
+    }
+  }
+
+  function buildWeatherCardHTML() {
+    const city = WEATHER_CITIES.find(c => c.id === state.weather.cityId) || WEATHER_CITIES[0];
+    const data = state.weather.cache[city.id];
+    const unit = state.weather.unit === 'C' ? 'C' : 'F';
+    const info = data ? weatherCodeInfo(data.code) : { icon: '🌤️', label: 'Awaiting live reading' };
+    const windStr = data && Number.isFinite(data.windKmh)
+      ? (unit === 'F' ? `${Math.round(data.windKmh * 0.621371)} mph` : `${Math.round(data.windKmh)} km/h`)
+      : '--';
+
+    return `
+      <div class="card">
+        <div class="card-header" style="flex-wrap:wrap;gap:8px;">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>
+            Live Weather · Open-Meteo
+          </div>
+          <div class="flex-center" style="gap:6px;">
+            <select class="select" data-weather-city style="padding:4px 8px;font-size:11.5px;width:auto;">
+              ${WEATHER_CITIES.map(c => `<option value="${esc(c.id)}" ${c.id === city.id ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-xs" data-weather-unit>${unit === 'F' ? '°F / °C' : '°C / °F'}</button>
+            <button type="button" class="btn btn-xs" data-weather-refresh title="Refresh weather">↻</button>
+          </div>
+        </div>
+        <div class="weather-main">
+          <div>
+            <div class="weather-temp">${data ? formatTemp(data.tempC, unit) : '--'}</div>
+            <div class="weather-cond">${esc(info.icon)} ${esc(info.label)} · ${esc(city.label)}</div>
+          </div>
+          <span class="badge ${data && data.live ? 'badge-emerald' : 'badge-amber'}">${data && data.live ? `Live · ${esc(data.fetchedAt)}` : 'Offline fallback'}</span>
+        </div>
+        <div class="weather-stats">
+          <span>Feels: <strong class="mono">${data ? formatTemp(data.feelsC, unit) : '--'}</strong></span>
+          <span>H / L: <strong class="mono">${data && data.highC != null ? `${formatTemp(data.highC, unit)} / ${formatTemp(data.lowC, unit)}` : '--'}</strong></span>
+          <span>Wind: <strong class="mono">${windStr}</strong></span>
+        </div>
+      </div>
+    `;
+  }
+
+  function convertFXValues(baseAmt, baseCode) {
+    const r = state.currency.rates || { USD: 1, AED: 3.6725, INR: 85.0 };
+    const amt = Number(baseAmt) || 0;
+    const usd = amt / (r[baseCode] || 1);
+    return {
+      USD: usd,
+      INR: usd * (r.INR || 85.0),
+      AED: usd * (r.AED || 3.6725)
+    };
+  }
+
+  function buildCurrencyCardHTML() {
+    const c = state.currency;
+    const vals = convertFXValues(c.baseAmount, c.baseCode);
+    const r = c.rates;
+    return `
+      <div class="card">
+        <div class="card-header" style="flex-wrap:wrap;gap:8px;">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Currency Converter · USD ↔ INR ↔ AED
+          </div>
+          <div class="flex-center" style="gap:6px;">
+            <span class="badge ${c.source === 'Live' ? 'badge-emerald' : 'badge-amber'}">${esc(c.source)}${c.updatedAt ? ` · ${esc(c.updatedAt)}` : ''}</span>
+            <button type="button" class="btn btn-xs" data-fx-refresh title="Refresh exchange rates">↻</button>
+          </div>
+        </div>
+        <div class="fx-grid">
+          <div class="fx-box">
+            <div class="fx-code">USD ($)</div>
+            <input class="fx-input" type="number" step="any" data-fx-code="USD" value="${vals.USD.toFixed(2)}" aria-label="USD amount" />
+          </div>
+          <div class="fx-box">
+            <div class="fx-code">INR (₹)</div>
+            <input class="fx-input" type="number" step="any" data-fx-code="INR" value="${vals.INR.toFixed(2)}" aria-label="INR amount" />
+          </div>
+          <div class="fx-box">
+            <div class="fx-code">AED (د.إ)</div>
+            <input class="fx-input" type="number" step="any" data-fx-code="AED" value="${vals.AED.toFixed(2)}" aria-label="AED amount" />
+          </div>
+        </div>
+        <div class="flex-between mt-4" style="flex-wrap:wrap;gap:8px;">
+          <div class="pill-row" style="gap:5px;">
+            <button type="button" class="btn btn-xs" data-fx-preset="25:USD">$25</button>
+            <button type="button" class="btn btn-xs" data-fx-preset="100:USD">$100</button>
+            <button type="button" class="btn btn-xs" data-fx-preset="500:AED">500 AED</button>
+            <button type="button" class="btn btn-xs" data-fx-preset="1000:INR">1000 INR</button>
+          </div>
+          <span class="text-xs text-secondary mono">1 USD = ${Number(r.INR).toFixed(2)} INR · ${Number(r.AED).toFixed(4)} AED</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildRecruitingCardHTML() {
+    const statuses = ['Applied', 'Interview', 'Offer', 'Onboarding', 'Watch'];
+    const badgeForStatus = s => {
+      if (s === 'Onboarding' || s === 'Offer') return 'badge-emerald';
+      if (s === 'Interview') return 'badge-cyan';
+      if (s === 'Applied') return 'badge-blue';
+      return 'badge-amber';
+    };
+    return `
+      <div class="card">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Recruiting & Onboarding Tracker
+          </div>
+          <span class="badge badge-slate">${state.recruiting.length} tracked</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+          ${state.recruiting.length === 0
+            ? `<div class="empty-state">No opportunities tracked yet.</div>`
+            : state.recruiting.map(r => `
+                <div class="rec-item">
+                  <div style="flex:1;min-width:200px;">
+                    <div class="flex-center" style="flex-wrap:wrap;gap:8px;">
+                      <strong style="color:var(--text-primary);font-size:13.5px;">${esc(r.company)} — ${esc(r.role)}</strong>
+                      <span class="badge ${badgeForStatus(r.status)}">${esc(r.status)}</span>
+                    </div>
+                    ${r.notes ? `<div class="text-xs text-secondary" style="margin-top:4px;">${esc(r.notes)}</div>` : ''}
+                  </div>
+                  <div class="flex-center" style="gap:6px;">
+                    <select class="rec-status-select" data-rec-status="${esc(r.id)}" aria-label="Status for ${esc(r.company)}">
+                      ${statuses.map(s => `<option value="${esc(s)}" ${s === r.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+                    </select>
+                    <button type="button" class="btn-rose-ghost btn-xs" data-rec-del="${esc(r.id)}" title="Remove">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+        </div>
+        <form data-rec-form class="form-grid" style="grid-template-columns:1fr 1.2fr 1.5fr auto auto;">
+          <input class="input" name="company" type="text" placeholder="Company" required />
+          <input class="input" name="role" type="text" placeholder="Role" required />
+          <input class="input" name="notes" type="text" placeholder="Next step / notes" />
+          <select class="select" name="status">
+            ${statuses.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+        </form>
+      </div>
+    `;
+  }
+
+  function renderTravelModeHub() {
+    const hub = document.getElementById('travelModeHub');
+    if (!hub) return;
+    const ride = state.selectedRideOption === 'B' ? 'B' : 'A';
+    const doneChecks = state.travelChecks.filter(c => c.done).length;
+
+    hub.innerHTML = `
+      <div class="grid-2 mb-4">
+        ${buildWeatherCardHTML()}
+        ${buildCurrencyCardHTML()}
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            India & Dubai Leg Spotlight · Dec 28 – Jan 14
+          </div>
+          <span class="badge badge-cyan">7 Legs</span>
+        </div>
+        <div class="grid-4" style="grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;">
+          ${TRAVEL_LEGS.map((l, i) => `
+            <div class="trip-leg ${i === 0 ? 'current' : ''}">
+              <span class="mono text-xs" style="color:var(--accent-cyan);font-weight:600;">${esc(l.dates)}</span>
+              <strong style="font-size:13.5px;color:var(--text-primary);">${esc(l.title)}</strong>
+              <span class="text-xs text-secondary">${esc(l.route)}</span>
+              <span class="text-xs text-muted">${esc(l.note)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="grid-2 mb-4">
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <div class="card-title">Dubai Desert Riding Comparison</div>
+            <div class="mode-switch">
+              <button type="button" class="mode-pill ${ride === 'A' ? 'active' : ''}" data-ride-opt="A">Trip A</button>
+              <button type="button" class="mode-pill ${ride === 'B' ? 'active' : ''}" data-ride-opt="B">Trip B</button>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="ride-card ${ride === 'A' ? 'selected' : ''}">
+              <div class="flex-between mb-3">
+                <span class="badge badge-cyan">Trip A</span>
+                <span class="mono fw-600 text-emerald">$354</span>
+              </div>
+              <div style="font-weight:600;font-size:14px;">Red Dunes Dubai</div>
+              <div class="text-xs text-secondary" style="margin-top:4px;">2-hr Raptor 700cc ATVs · 2 drivers total</div>
+            </div>
+            <div class="ride-card ${ride === 'B' ? 'selected' : ''}">
+              <div class="flex-between mb-3">
+                <span class="badge badge-blue">Trip B</span>
+                <span class="mono fw-600 text-amber">$624</span>
+              </div>
+              <div style="font-weight:600;font-size:14px;">Offroad Adventure Fun</div>
+              <div class="text-xs text-secondary" style="margin-top:4px;">Private 2-hr Can-Am X3 · 2 drivers total</div>
+            </div>
+          </div>
+          <div class="text-xs text-muted" style="margin-top:10px;">Difference: <strong class="mono">$270</strong> more for private Can-Am X3 side-by-side experience.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Dubai Hotel Stay Overview</div>
+            <span class="badge badge-emerald">Jan 8–13</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="trip-leg">
+              <span class="mono text-xs text-cyan">Jan 8 – Jan 11 · 3 Nights</span>
+              <strong style="font-size:13.5px;">Hampton by Hilton Dubai Airport</strong>
+              <span class="text-xs text-secondary">Initial Dubai stay upon arrival from Mumbai (BOM)</span>
+            </div>
+            <div class="trip-leg">
+              <span class="mono text-xs text-cyan">Jan 11 – Jan 13 · Split Stay (5 Guests)</span>
+              <strong style="font-size:13.5px;">InterContinental Residences Dubai Business Bay</strong>
+              <span class="text-xs text-secondary">2 guests · paired with <strong>Taj Dubai</strong> (3 guests)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Pre-Travel Readiness Checklist</div>
+          <span class="badge badge-cyan mono">${doneChecks} / ${state.travelChecks.length} ready</span>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          ${state.travelChecks.map(c => `
+            <div class="task-row ${c.done ? 'done' : ''}" style="padding:10px 12px;">
+              <button type="button" class="check-btn ${c.done ? 'checked' : ''}" data-travel-check="${esc(c.id)}" aria-label="Toggle ${esc(c.label)}">
+                ${c.done ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+              </button>
+              <div class="task-body">
+                <div class="task-title">${esc(c.label)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
   }
 
   // ---- RENDER: COMMAND CENTER (HOME) ----
@@ -3030,6 +3761,16 @@
         </div>
       `;
     }
+    if (id === 'weather_fx') {
+      const wLayout = state.homeLayout.find(w => w.id === 'weather_fx');
+      const gridCls = wLayout && wLayout.size === 'compact' ? 'grid-1' : 'grid-2';
+      return `<div class="${gridCls}" style="display:grid;gap:16px;">${buildWeatherCardHTML()}${buildCurrencyCardHTML()}</div>`;
+    }
+
+    if (id === 'recruiting') {
+      return buildRecruitingCardHTML();
+    }
+
     return '';
   }
 
@@ -3061,6 +3802,40 @@
     if (editBtn && editLbl) {
       editBtn.classList.toggle('active', editLayoutMode);
       editLbl.textContent = editLayoutMode ? 'Editing Layout' : 'Edit Layout';
+    }
+
+    const isTravel = state.mode === 'travel';
+    const homeBtn = document.getElementById('modeHomeBtn');
+    const travelBtn = document.getElementById('modeTravelBtn');
+    if (homeBtn) homeBtn.classList.toggle('active', !isTravel);
+    if (travelBtn) travelBtn.classList.toggle('active', isTravel);
+
+    const gridEl = document.getElementById('homeWidgetsGrid');
+    const travelHubEl = document.getElementById('travelModeHub');
+    if (gridEl) gridEl.classList.toggle('hidden', isTravel);
+    if (travelHubEl) travelHubEl.classList.toggle('hidden', !isTravel);
+
+    const homePageEyebrow = document.querySelector('#view-home .page-eyebrow');
+    const homePageTitle = document.querySelector('#view-home .page-title');
+    const homePageDesc = document.querySelector('#view-home .page-desc');
+    if (homePageEyebrow && homePageTitle && homePageDesc) {
+      if (isTravel) {
+        homePageEyebrow.textContent = 'Travel Mode · India & Dubai · Dec 28 – Jan 14';
+        homePageTitle.textContent = 'India & Dubai Trip Hub';
+        homePageDesc.textContent = 'Flight legs, live destination weather, FX converter, Dubai riding options, hotels, and readiness checklist.';
+      } else {
+        homePageEyebrow.textContent = 'HUD Overview · Dec 25, 2026';
+        homePageTitle.textContent = 'Command Center';
+        homePageDesc.textContent = 'Modular dashboard — drag, resize, hide, or rearrange widgets anytime.';
+      }
+    }
+
+    if (editBtn) editBtn.style.display = isTravel ? 'none' : '';
+    if (isTravel) {
+      const trayT = document.getElementById('layoutTray');
+      if (trayT) trayT.classList.remove('open');
+      renderTravelModeHub();
+      return;
     }
 
     const tray = document.getElementById('layoutTray');
@@ -3775,7 +4550,7 @@
             showToast('Invalid JSON format — expected JARVIS backup.');
             return;
           }
-          const recognizedKeys = ['tasks', 'events', 'watchlist', 'homeLayout', 'favQuotes', 'fitness', 'activeView', 'sidebarCollapsed'];
+          const recognizedKeys = ['tasks', 'events', 'watchlist', 'homeLayout', 'favQuotes', 'fitness', 'activeView', 'sidebarCollapsed', 'recruiting', 'weather', 'currency', 'mode', 'travelChecks'];
           const hasRecognized = recognizedKeys.some(k => k in incoming);
           if (!hasRecognized) {
             showToast('Unrecognized backup file — no JARVIS data found.');
@@ -3798,6 +4573,10 @@
             watchlist: Array.isArray(incoming.watchlist) ? incoming.watchlist : base.watchlist,
             favQuotes: Array.isArray(incoming.favQuotes) ? incoming.favQuotes : base.favQuotes,
             homeLayout: Array.isArray(incoming.homeLayout) && incoming.homeLayout.length ? incoming.homeLayout : base.homeLayout,
+            recruiting: Array.isArray(incoming.recruiting) ? incoming.recruiting : base.recruiting,
+            travelChecks: Array.isArray(incoming.travelChecks) ? incoming.travelChecks : base.travelChecks,
+            weather: incoming.weather && typeof incoming.weather === 'object' ? { ...base.weather, ...incoming.weather } : base.weather,
+            currency: incoming.currency && typeof incoming.currency === 'object' ? { ...base.currency, ...incoming.currency } : base.currency,
             fitness: mergedFitness
           };
           saveState();
@@ -3809,6 +4588,7 @@
             state.events.length +
             state.watchlist.length +
             state.favQuotes.length +
+            (Array.isArray(state.recruiting) ? state.recruiting.length : 0) +
             (Array.isArray(state.fitness.weighIns) ? state.fitness.weighIns.length : 0) +
             (Array.isArray(state.fitness.workoutHistory) ? state.fitness.workoutHistory.length : 0);
           showToast(`Data imported — synced ${syncedCount} items`);
@@ -4238,11 +5018,131 @@
     });
   }
 
+  // Delegated listeners for Travel Mode, Weather, FX, and Recruiting
+  document.addEventListener('click', e => {
+    const modeBtn = e.target.closest('[data-app-mode]');
+    if (modeBtn) {
+      state.mode = modeBtn.dataset.appMode;
+      if (state.mode === 'travel') editLayoutMode = false;
+      saveState();
+      if (state.activeView !== 'home') setView('home');
+      else renderHome();
+      return;
+    }
+    const unitBtn = e.target.closest('[data-weather-unit]');
+    if (unitBtn) {
+      state.weather.unit = state.weather.unit === 'F' ? 'C' : 'F';
+      saveState();
+      renderHome();
+      return;
+    }
+    if (e.target.closest('[data-weather-refresh]')) {
+      fetchLiveWeather(state.weather.cityId);
+      showToast('Refreshing live weather…');
+      return;
+    }
+    if (e.target.closest('[data-fx-refresh]')) {
+      fetchLiveFX();
+      showToast('Refreshing live exchange rates…');
+      return;
+    }
+    const presetBtn = e.target.closest('[data-fx-preset]');
+    if (presetBtn) {
+      const [amt, code] = presetBtn.dataset.fxPreset.split(':');
+      state.currency.baseAmount = Number(amt);
+      state.currency.baseCode = code;
+      saveState();
+      renderHome();
+      return;
+    }
+    const rideBtn = e.target.closest('[data-ride-opt]');
+    if (rideBtn) {
+      state.selectedRideOption = rideBtn.dataset.rideOpt;
+      saveState();
+      renderTravelModeHub();
+      return;
+    }
+    const tcBtn = e.target.closest('[data-travel-check]');
+    if (tcBtn) {
+      const item = state.travelChecks.find(x => x.id === tcBtn.dataset.travelCheck);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderTravelModeHub();
+      }
+      return;
+    }
+    const recDel = e.target.closest('[data-rec-del]');
+    if (recDel) {
+      state.recruiting = state.recruiting.filter(r => r.id !== recDel.dataset.recDel);
+      saveState();
+      renderHome();
+      showToast('Removed opportunity.');
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const citySel = e.target.closest('[data-weather-city]');
+    if (citySel) {
+      state.weather.cityId = citySel.value;
+      saveState();
+      renderHome();
+      fetchLiveWeather(citySel.value);
+      return;
+    }
+    const recSel = e.target.closest('[data-rec-status]');
+    if (recSel) {
+      const item = state.recruiting.find(r => r.id === recSel.dataset.recStatus);
+      if (item) {
+        item.status = recSel.value;
+        saveState();
+        renderHome();
+        showToast(`${item.company} → ${item.status}`);
+      }
+    }
+  });
+
+  document.addEventListener('input', e => {
+    const fxInp = e.target.closest('[data-fx-code]');
+    if (fxInp) {
+      const code = fxInp.dataset.fxCode;
+      const val = parseFloat(fxInp.value);
+      state.currency.baseAmount = Number.isFinite(val) ? val : 0;
+      state.currency.baseCode = code;
+      saveState();
+      const converted = convertFXValues(state.currency.baseAmount, code);
+      document.querySelectorAll('[data-fx-code]').forEach(other => {
+        if (other !== fxInp) {
+          other.value = converted[other.dataset.fxCode].toFixed(2);
+        }
+      });
+    }
+  });
+
+  document.addEventListener('submit', e => {
+    const recForm = e.target.closest('[data-rec-form]');
+    if (recForm) {
+      e.preventDefault();
+      const fd = new FormData(recForm);
+      const company = String(fd.get('company') || '').trim();
+      const role = String(fd.get('role') || '').trim();
+      const notes = String(fd.get('notes') || '').trim();
+      const status = String(fd.get('status') || 'Applied');
+      if (!company || !role) return;
+      state.recruiting.unshift({ id: uid('rec'), company, role, status, notes });
+      saveState();
+      renderHome();
+      showToast(`Added ${company} to Recruiting Tracker.`);
+    }
+  });
+
   // ---- INIT ----
   updateClock();
   setInterval(updateClock, 1000);
   bindEvents();
   setView(state.activeView || 'home');
+  fetchLiveWeather(state.weather.cityId);
+  fetchLiveFX();
 })();
 </script>
 </body>
